@@ -9,19 +9,20 @@ const el=id=>document.getElementById(id);
 const currency=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
 const decimal=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const number=n=>n.toLocaleString("en-US");
-function matches(text,filter){return text.toLowerCase().includes(filter.trim().toLowerCase());}
+let searchCriteria={origin:"",destination:"",equipment:"",loadType:""};
+function matches(text,filter){return !filter||text.toLowerCase()===filter.toLowerCase();}
 let selectedLoad=null;
 function renderLoads(){
-  let results=demoLoads.filter(l=>matches(l.origin,el("origin").value)&&matches(l.destination,el("destination").value)&&(!el("equipment").value||l.equipment===el("equipment").value)&&(!el("loadType").value||l.type===el("loadType").value));
+  let results=demoLoads.filter(l=>matches(l.origin,searchCriteria.origin)&&matches(l.destination,searchCriteria.destination)&&(!searchCriteria.equipment||l.equipment===searchCriteria.equipment)&&(!searchCriteria.loadType||l.type===searchCriteria.loadType));
   if(el("sort").value==="rate")results.sort((a,b)=>b.rate-a.rate);
   if(el("sort").value==="rpm")results.sort((a,b)=>b.rate/b.miles-a.rate/a.miles);
   el("resultCount").textContent=results.length+" sample load"+(results.length===1?"":"s")+" found";
   el("loadResults").innerHTML=results.length?results.map(l=>`<article class="card shadow-sm border-0"><div class="card-body"><div class="row g-2 align-items-center"><div class="col-sm"><div class="d-flex align-items-center gap-2 flex-wrap mb-1"><span class="badge text-bg-light border">${l.type}</span><span class="small text-secondary">${l.equipment} · ${number(l.miles)} mi</span></div><h3 class="h6 fw-bold text-t1 mb-1">${l.origin} <span aria-hidden="true">→</span> ${l.destination}</h3><p class="small text-secondary mb-0">${l.commodity} · ${number(l.weight)} lb</p></div><div class="col-sm-auto d-flex d-sm-block align-items-center justify-content-between gap-2 text-sm-end"><div><div class="h5 mb-0 fw-bold">${currency(l.rate)}</div><div class="small text-secondary mb-sm-2">$${decimal(l.rate/l.miles)}/mi</div></div><button class="btn btn-sm btn-outline-secondary" data-load="${l.id}">View load</button></div></div></div></article>`).join(""):'<div class="card border-0 shadow-sm"><div class="card-body py-4 text-center"><p class="mb-2">No sample loads match your search.</p><button id="resetFilters" class="btn btn-outline-secondary btn-sm">Clear filters</button></div></div>';
 }
-el("searchForm").addEventListener("submit",e=>{e.preventDefault();renderLoads()});
+el("searchForm").addEventListener("submit",e=>{e.preventDefault();searchCriteria=Object.fromEntries(Object.keys(searchCriteria).map(id=>[id,el(id).value]));renderLoads()});
 el("sort").addEventListener("change",renderLoads);
 el("loadResults").addEventListener("click",e=>{
-  if(e.target.id==="resetFilters"){el("searchForm").reset();renderLoads();return;}
+  if(e.target.id==="resetFilters"){el("searchForm").reset();searchCriteria={origin:"",destination:"",equipment:"",loadType:""};renderLoads();return;}
   const id=e.target.closest("[data-load]")?.dataset.load;
   const l=demoLoads.find(x=>x.id===id);if(!l)return;selectedLoad=l;
   el("loadTitle").textContent=l.origin+" → "+l.destination;
