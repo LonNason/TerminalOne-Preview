@@ -1,11 +1,11 @@
-// Reusable location combobox. Data: provisional, historic selected ZIP centers, ZIP codes omitted.
+// Reusable location combobox. Data: 2025 Census places + USGS GNIS confirmed legacy communities, no ZIP codes.
 (() => {
   const base = document.currentScript.src;
   const normalize = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
   let catalog = null, loading = null;
   function loadCatalog(){
-    if (!loading) loading = Promise.all(Array.from({length:10},(_,i)=>fetch(new URL("../data/locations-"+i+".json?v=1",base)).then(r=>{if(!r.ok)throw Error("Location data unavailable");return r.json();}))).then(parts=>{
-      catalog=parts.flat().map(([label,latitude,longitude])=>({id:label.toLowerCase(),label,latitude,longitude,key:normalize(label)}));return catalog;
+    if (!loading) loading = Promise.all(Array.from({length:10},(_,i)=>fetch(new URL("../data/locations-"+i+".json?v=2",base)).then(r=>{if(!r.ok)throw Error("Location data unavailable");return r.json();}))).then(parts=>{
+      catalog=parts.flat().map(([label,latitude,longitude])=>({id:label.toLowerCase(),label,latitude,longitude,cityKey:normalize(label.slice(0,label.lastIndexOf(",")).replace(/\s*\([^)]*\)$/,"")),key:normalize(label)}));return catalog;
     }).catch(err=>{loading=null;throw err;});
     return loading;
   }
@@ -29,8 +29,8 @@
       if(!catalog)message("Loading locations…");
       try{await loadCatalog();}catch{if(token===request&&document.activeElement===input)message("Locations unavailable. Type again to retry.");return;}
       if(token!==request||document.activeElement!==input)return;
-      const words=query.split(" ");const ranked=[[],[],[]];
-      for(const item of catalog){if(item.key===query)ranked[0].push(item);else if(item.key.startsWith(query))ranked[1].push(item);else if(words.every(w=>item.key.split(" ").some(k=>k.startsWith(w))))ranked[2].push(item);}
+      const words=query.split(" ");const ranked=[[],[],[],[]];
+      for(const item of catalog){if(item.key===query)ranked[0].push(item);else if(item.cityKey===query)ranked[1].push(item);else if(item.key.startsWith(query))ranked[2].push(item);else if(words.every(w=>item.key.split(" ").some(k=>k.startsWith(w))))ranked[3].push(item);}
       results=ranked.flat().slice(0,12);active=-1;list.replaceChildren();input.removeAttribute("aria-activedescendant");
       if(!results.length){message("No matching location");return;}
       results.forEach((item,i)=>{const node=document.createElement("button");node.type="button";node.tabIndex=-1;node.className="dropdown-item text-wrap";node.id=list.id+"-"+i;node.setAttribute("role","option");node.setAttribute("aria-selected","false");node.textContent=item.label;node.addEventListener("mousedown",e=>e.preventDefault());node.addEventListener("click",()=>{select(i);input.focus();});list.append(node);});
