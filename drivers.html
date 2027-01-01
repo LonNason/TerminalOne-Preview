@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Terminal 1 Driver Network freight search and truck availability prototype."><title>Driver Network | Terminal 1 Logistics</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous"><link rel="stylesheet" href="CSS/home.css"></head>
+<body class="bg-light d-flex flex-column min-vh-100">
+<header class="border-bottom bg-white">
+<nav class="navbar navbar-expand-lg py-2" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="Terminal 1 Logistics home">
+      <span class="brand-mark rounded d-inline-flex align-items-center justify-content-center fw-bold">T1</span>
+      <span class="brand-name fw-bold lh-sm">TERMINAL 1<small class="d-block fw-normal">LOGISTICS</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link text-center px-3 py-2 lh-sm" href="drivers.html" aria-current="page">Driver<br>Network</a></li>
+        <li class="nav-item"><a class="nav-link text-center px-3 py-2 lh-sm" href="index.html#shippers">Direct<br>Shippers</a></li>
+        <li class="nav-item"><a class="nav-link text-center px-3 py-2 lh-sm" href="index.html#brokers">For<br>Brokers</a></li>
+        <li class="nav-item"><a class="nav-link text-center px-3 py-2 lh-sm" href="index.html#dispatch">Dispatch<br>Services</a></li>
+        <li class="nav-item dropdown"><button class="nav-link dropdown-toggle px-3 py-2" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false">More</button>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="index.html#tools">Freight Tools</a></li>
+            <li><a class="dropdown-item" href="index.html#load-board">Load Board</a></li>
+            <li><a class="dropdown-item" href="index.html#contact">Contact Us</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="index.html#login">Member login</a></li>
+            <li><a class="dropdown-item" href="register.html">Create account</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+<main class="flex-grow-1">
+<section class="hero py-4">
+  <div class="container">
+    <div class="row align-items-center g-3">
+      <div class="col-lg"><h1 class="display-6 fw-bold mb-1">Driver Network</h1><p class="hero-lead mb-0">Find freight that fits your truck.</p></div>
+      <div class="col-lg-auto d-flex flex-wrap gap-2">
+        <a href="index.html#login" class="btn btn-outline-light">Member login</a>
+        <a href="register.html" class="btn btn-t1 fw-semibold">Create account</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="container py-4">
+  <div class="alert alert-light border d-flex align-items-center gap-2 py-2 small" role="status"><strong class="text-t1">Development preview:</strong> Sample freight only. No live carrier verification, bookings or data submission.</div>
+  <div class="row g-4">
+    <section class="col-xl-8" id="find-freight">
+      <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body p-3 p-lg-4">
+          <h2 class="h4 mb-3 text-t1">Find freight</h2>
+          <form id="searchForm">
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="origin">Pickup location</label><input class="form-control" id="origin" placeholder="City or state" autocomplete="off"></div>
+              <div class="col-md-6"><label class="form-label" for="destination">Destination</label><input class="form-control" id="destination" placeholder="Anywhere" autocomplete="off"></div>
+              <div class="col-sm-6 col-md-5"><label class="form-label" for="equipment">Trailer type</label><select class="form-select" id="equipment"><option value="">Any equipment</option><option>Flatbed</option><option>Step deck</option><option>RGN / lowboy</option><option>Dry van</option><option>Reefer</option></select></div>
+              <div class="col-sm-6 col-md-4"><label class="form-label" for="loadType">Load type</label><select class="form-select" id="loadType"><option value="">All loads</option><option>Full</option><option>Partial</option></select></div>
+              <div class="col-md-3 d-flex align-items-end"><button class="btn btn-t1 fw-semibold w-100" type="submit">Search loads</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap mb-2 px-1">
+        <h2 class="h5 mb-0">Available freight <span class="text-secondary small fw-normal">(sample)</span></h2>
+        <div class="d-flex align-items-center gap-2"><label for="sort" class="small text-secondary">Sort by</label><select id="sort" class="form-select form-select-sm w-auto"><option value="default">Listed order</option><option value="rate">Highest offered rate</option><option value="rpm">Highest rate / mi</option></select></div>
+      </div>
+      <p id="resultCount" class="small text-secondary mb-2 px-1" aria-live="polite"></p>
+      <div id="loadResults" class="d-grid gap-2"></div>
+    </section>
+    <aside class="col-xl-4">
+      <div class="card border-0 shadow-sm mb-3" id="availability"><div class="card-body p-3 p-lg-4">
+        <h2 class="h4 text-t1 mb-1">Truck availability</h2>
+        <p class="text-secondary small">Tell us where you're empty and what you're pulling.</p>
+        <form id="availabilityForm" autocomplete="off">
+          <div class="mb-3"><label class="form-label" for="truckLocation">Empty location</label><input class="form-control" id="truckLocation" placeholder="City, state" required maxlength="80"></div>
+          <div class="mb-3"><label class="form-label" for="truckEquipment">Equipment</label><select class="form-select" id="truckEquipment" required><option value="">Choose equipment</option><option>Flatbed</option><option>Step deck</option><option>RGN / lowboy</option><option>Dry van</option><option>Reefer</option></select></div>
+          <div class="mb-3"><label class="form-label" for="availableDate">Available date</label><input class="form-control" type="date" id="availableDate" required></div>
+          <div class="mb-3"><label class="form-label" for="preferred">Preferred destination <span class="text-secondary small">(optional)</span></label><input class="form-control" id="preferred" maxlength="80" placeholder="Anywhere"></div>
+          <button type="submit" class="btn btn-t1 w-100 fw-semibold">Preview availability</button>
+          <p class="small text-secondary mt-2 mb-0">Use sample details; nothing is saved or transmitted.</p>
+        </form>
+        <div id="availabilityStatus" class="alert alert-success mt-3 mb-0 d-none" role="status"></div>
+      </div></div>
+      <div class="card border-0 shadow-sm mb-3"><div class="card-body p-3 p-lg-4">
+        <h2 class="h5 text-t1">Need a hand?</h2>
+        <p class="small text-secondary">Talk to our freight desk about a load or finding your next truckload.</p>
+        <div class="d-grid gap-2"><a class="btn btn-outline-secondary" href="index.html#contact">Call Us</a><a class="btn btn-outline-secondary" href="index.html#chat">Live Chat</a><a class="btn btn-link text-t1" href="index.html#tools">Freight Tools</a></div>
+      </div></div>
+      <div class="card overflow-hidden border-0 shadow-sm"><img src="images/Truck2.png" class="card-img-top featured-truck" style="max-height:190px;object-fit:contain" alt="Truck from the original Terminal One website"><div class="card-body"><h2 class="h6 mb-1">Driver spotlight</h2><p class="small text-secondary mb-0">Our driver stories will appear here with their permission.</p></div></div>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="container py-3"><div class="d-flex justify-content-between flex-wrap gap-2 align-items-center"><small class="text-secondary">© 2027 Terminal 1 Logistics · Development preview</small><a href="index.html#chat" class="btn btn-t1 rounded-pill px-4 fw-semibold">Live Chat</a></div></footer>
+<div class="modal fade" id="loadModal" tabindex="-1" aria-labelledby="loadTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="loadTitle">Load details</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div id="loadDetails"></div><p class="small text-secondary mt-3">Example posting only. This is not a real load, and the listed distance and amount are illustrative.</p><div class="alert alert-info d-none mb-0" id="inquiryStatus" role="status">Demo inquiry prepared. No broker has been contacted.</div></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button class="btn btn-t1 fw-semibold" id="askAboutLoad">Ask about this load</button></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="JS/drivers.js"></script></body></html>

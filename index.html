@@ -19,7 +19,7 @@
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="mainNav">
       <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-        <li class="nav-item"><button type="button" class="nav-link text-center px-3 py-2 lh-sm" data-bs-toggle="modal" data-bs-target="#carriers">Driver<br>Network</button></li>
+        <li class="nav-item"><a class="nav-link text-center px-3 py-2 lh-sm" href="drivers.html">Driver<br>Network</a></li>
         <li class="nav-item"><button type="button" class="nav-link text-center px-3 py-2 lh-sm" data-bs-toggle="modal" data-bs-target="#shippers">Direct<br>Shippers</button></li>
         <li class="nav-item"><button type="button" class="nav-link text-center px-3 py-2 lh-sm" data-bs-toggle="modal" data-bs-target="#brokers">For<br>Brokers</button></li>
         <li class="nav-item"><button type="button" class="nav-link text-center px-3 py-2 lh-sm" data-bs-toggle="modal" data-bs-target="#dispatch">Dispatch<br>Services</button></li>
@@ -46,7 +46,7 @@
       <h1 class="hero-heading display-3 fw-bold mb-3">Your first stop<br class="d-none d-lg-inline"> for freight.</h1>
       <p class="hero-lead lead mb-4">Connecting available trucks with available freight.</p>
       <div class="row g-2 g-sm-3">
-        <div class="col-6"><button type="button" class="btn btn-t1 w-100 h-100 py-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#carriers"><span class="d-block fs-5 mb-1" aria-hidden="true">🚚</span>Find Freight</button></div>
+        <div class="col-6"><a class="btn btn-t1 w-100 h-100 py-3 fw-semibold" href="drivers.html#find-freight"><span class="d-block fs-5 mb-1" aria-hidden="true">🚚</span>Find Freight</a></div>
         <div class="col-6"><button type="button" class="btn btn-outline-light w-100 h-100 py-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#brokers"><span class="d-block fs-5 mb-1" aria-hidden="true">📦</span>Find a Truck</button></div>
         <div class="col-6"><button type="button" class="btn btn-outline-light w-100 h-100 py-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#shippers"><span class="d-block fs-5 mb-1" aria-hidden="true">▤</span>Get a Quote</button></div>
         <div class="col-6"><button type="button" class="btn btn-outline-light w-100 h-100 py-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#dispatch"><span class="d-block fs-5 mb-1" aria-hidden="true">☎</span>Dispatch Services</button></div>
@@ -125,7 +125,7 @@ carouselEl.addEventListener('mouseleave',()=>{if(paused)carousel.pause();});
 carouselEl.addEventListener('focusin',()=>carousel.pause());
 carouselEl.addEventListener('focusout',e=>{if(!paused&&!carouselEl.contains(e.relatedTarget))carousel.cycle();});
 syncCarousel();
-if(location.hash==="#preview")bootstrap.Modal.getOrCreateInstance(document.getElementById("login")).show();
+const modalHash=location.hash==="#preview"?"login":location.hash.slice(1);if(["shippers","brokers","dispatch","tools","load-board","contact","chat","login"].includes(modalHash))bootstrap.Modal.getOrCreateInstance(document.getElementById(modalHash)).show();
 </script>
 </body>
 </html>
