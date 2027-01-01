@@ -38,20 +38,19 @@ function syncPartial(){
   for(const id of ["availableLength","availableWeight"])el(id).disabled=!partial;
 }
 function resetRoute(){
-  el("routeForm").reset();syncPartial();el("advancedRoute").open=false;showRoutePanel(false);message("","routeError");el("backToStandard").classList.add("d-none");
+  el("routeForm").reset();syncPartial();showRoutePanel(false);message("","routeError");el("backToStandard").classList.add("d-none");
 }
 function activateRoute(c){
   const valid=!!(c.origin&&c.destination&&geo.miles(c.origin,c.destination)>=0.001);
   resetRoute();el("routeActions").classList.toggle("d-none",!valid);
-  if(valid){el("routeSummary").textContent=c.originLabel+" → "+c.destinationLabel;el("pickupRadius").value=c.pickupRadius;el("deliveryRadius").value=c.deliveryRadius;}
+  if(valid){el("routeSummary").textContent=c.originLabel+" → "+c.destinationLabel;}
 }
 el("openRoute").addEventListener("click",()=>{if(regularCriteria)showRoutePanel(el("openRoute").getAttribute("aria-expanded")!=="true");});
 el("routePartials").addEventListener("change",syncPartial);
-for(const id of ["pickupRadius","deliveryRadius","corridorRadius"])el(id).addEventListener("invalid",()=>{el("advancedRoute").open=true;});
 el("routeForm").addEventListener("submit",e=>{
   e.preventDefault();if(!regularCriteria||!regularCriteria.origin||!regularCriteria.destination)return;
   const partial=el("routePartials").checked;
-  searchCriteria={...regularCriteria,mode:partial?"partial":"route",loadType:partial?"Partial":"",pickupRadius:num("pickupRadius"),deliveryRadius:num("deliveryRadius"),corridorRadius:num("corridorRadius"),maxAddedMiles:num("maxAddedMiles"),availableLength:num("availableLength"),availableWeight:num("availableWeight")};
+  searchCriteria={...regularCriteria,mode:partial?"partial":"route",loadType:partial?"Partial":"",maxAddedMiles:num("maxAddedMiles"),availableLength:num("availableLength"),availableWeight:num("availableWeight")};
   message("","routeError");el("backToStandard").classList.remove("d-none");renderLoads();
 });
 el("backToStandard").addEventListener("click",()=>{if(!regularCriteria)return;searchCriteria={...regularCriteria};el("backToStandard").classList.add("d-none");showRoutePanel(false);el("sort").value="default";renderLoads();});
@@ -64,7 +63,7 @@ function resultFor(l,c){
     return {load:l,route:null};
   }
   if(c.mode==="partial"&&(l.deckFeet>c.availableLength||l.weight>c.availableWeight))return null;
-  const route=geo.matchRoute(c.origin,c.destination,p,d,{startRadius:c.pickupRadius,endRadius:c.deliveryRadius,corridorRadius:c.corridorRadius,maxAddedMiles:c.maxAddedMiles});
+  const route=geo.matchRoute(c.origin,c.destination,p,d,{maxAddedMiles:c.maxAddedMiles});
   return route?{load:l,route}:null;
 }
 function extraMiles(m){return m<1e-6?"No additional air miles":m<0.1?"Less than 0.1 mi":m.toFixed(1)+" mi";}

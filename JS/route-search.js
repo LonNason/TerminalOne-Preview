@@ -12,19 +12,22 @@
   }
   function within(a,b,p,opts,role){
     const projection=project(a,b,p),total=miles(a,b),epsilon=1e-6;
-    const startAllowed=role!=="delivery"&&miles(a,p)<=opts.startRadius+epsilon;
-    const endAllowed=role!=="pickup"&&miles(b,p)<=opts.endRadius+epsilon;
-    if(projection.along< -epsilon)return {...projection,accepted:startAllowed};
-    if(projection.along>total+epsilon)return {...projection,accepted:endAllowed};
-    return {...projection,accepted:projection.cross<=opts.corridorRadius+epsilon||startAllowed||endAllowed};
+    const before=projection.along< -epsilon,after=projection.along>total+epsilon;
+    const deviation=before?miles(a,p):after?miles(b,p):projection.cross;
+    // Pickup may extend before A, delivery may extend beyond B. No backward-only freight.
+    const roleAllowed=!(before&&role==="delivery")&&!(after&&role==="pickup");
+    return {...projection,deviation,accepted:roleAllowed&&deviation<=opts.maxAddedMiles+epsilon};
   }
   function matchRoute(a,b,p,d,opts){
-    if(![a,b,p,d].every(valid)||miles(a,b)<1e-6)return null;
+    const budget=opts?.maxAddedMiles,epsilon=1e-6;
+    if(!Number.isFinite(budget)||budget<0||![a,b,p,d].every(valid)||miles(a,b)<epsilon)return null;
     const pick=within(a,b,p,opts,"pickup"),drop=within(a,b,d,opts,"delivery");
-    if(!pick.accepted||!drop.accepted||pick.along>drop.along+1e-6)return null;
+    if(!pick.accepted||!drop.accepted||pick.along>drop.along+epsilon)return null;
+    const combinedDeviationMiles=pick.deviation+drop.deviation;
+    if(combinedDeviationMiles>budget+epsilon)return null;
     const added=Math.max(0,miles(a,p)+miles(p,d)+miles(d,b)-miles(a,b));
-    if(added>opts.maxAddedMiles+1e-6)return null;
-    return {addedMiles:added,pickupCrossMiles:pick.cross,deliveryCrossMiles:drop.cross};
+    if(added>budget+epsilon)return null;
+    return {addedMiles:added,pickupCrossMiles:pick.cross,deliveryCrossMiles:drop.cross,combinedDeviationMiles};
   }
   const api={valid,miles,project,within,matchRoute};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.TerminalRouteSearch=api;
