@@ -10,6 +10,7 @@ const currency=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD",maxi
 const decimal=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const number=n=>n.toLocaleString("en-US");
 function matches(text,filter){return text.toLowerCase().includes(filter.trim().toLowerCase());}
+let selectedLoad=null;
 function renderLoads(){
   let results=demoLoads.filter(l=>matches(l.origin,el("origin").value)&&matches(l.destination,el("destination").value)&&(!el("equipment").value||l.equipment===el("equipment").value)&&(!el("loadType").value||l.type===el("loadType").value));
   if(el("sort").value==="rate")results.sort((a,b)=>b.rate-a.rate);
@@ -22,13 +23,24 @@ el("sort").addEventListener("change",renderLoads);
 el("loadResults").addEventListener("click",e=>{
   if(e.target.id==="resetFilters"){el("searchForm").reset();renderLoads();return;}
   const id=e.target.closest("[data-load]")?.dataset.load;
-  const l=demoLoads.find(x=>x.id===id);if(!l)return;
+  const l=demoLoads.find(x=>x.id===id);if(!l)return;selectedLoad=l;
   el("loadTitle").textContent=l.origin+" → "+l.destination;
   el("loadDetails").innerHTML=`<p class="small text-secondary">${l.id} · Sample posting</p><dl class="row mb-0"><dt class="col-6">Equipment</dt><dd class="col-6">${l.equipment}</dd><dt class="col-6">Load type</dt><dd class="col-6">${l.type}</dd><dt class="col-6">Commodity</dt><dd class="col-6">${l.commodity}</dd><dt class="col-6">Weight</dt><dd class="col-6">${number(l.weight)} lb</dd><dt class="col-6">Pickup</dt><dd class="col-6">${l.pickup}</dd><dt class="col-6">Loaded distance</dt><dd class="col-6">${number(l.miles)} mi</dd><dt class="col-6">Offered rate</dt><dd class="col-6 fw-bold">${currency(l.rate)}</dd></dl>`;
-  el("inquiryStatus").classList.add("d-none");el("askAboutLoad").disabled=false;
+  el("inquiryStatus").classList.add("d-none");el("inquiryStatus").textContent="";
   bootstrap.Modal.getOrCreateInstance(el("loadModal")).show();
 });
-el("askAboutLoad").addEventListener("click",()=>{el("inquiryStatus").classList.remove("d-none");el("askAboutLoad").disabled=true;});
+function previewContact(channel){
+  if(!selectedLoad)return;
+  el("inquiryStatus").textContent=channel+" preview for "+selectedLoad.id+" ("+selectedLoad.origin+" to "+selectedLoad.destination+"). "+(channel==="Call"?"No call was placed.":"No message was sent.")+" Production contact is not connected.";
+  el("inquiryStatus").classList.remove("d-none");
+}
+el("callAboutLoad").addEventListener("click",()=>previewContact("Call"));
+el("messageAboutLoad").addEventListener("click",()=>previewContact("Message"));
+function setDemoMember(signedIn){el("demoMember").classList.toggle("d-none",!signedIn);el("demoGuest").classList.toggle("d-none",signedIn);}
+el("demoSignOut").addEventListener("click",()=>setDemoMember(false));
+el("demoSignIn").addEventListener("click",()=>setDemoMember(true));
+const profileCopy={"My Account":"Future account settings and carrier affiliation verification.","My Truck Profile":"Future equipment configuration and truck information.","My Loads":"Future active and completed freight records.","Preferences":"Future freight, destination and communication preferences."};
+el("demoMember").addEventListener("click",e=>{const name=e.target.closest("[data-profile]")?.dataset.profile;if(!name)return;el("profileTitle").textContent=name;el("profileCopy").textContent=profileCopy[name];bootstrap.Modal.getOrCreateInstance(el("profileModal")).show();});
 el("availabilityForm").addEventListener("submit",e=>{e.preventDefault();
   const date=new Date(el("availableDate").value+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
   el("availabilityStatus").textContent="Preview: "+el("truckEquipment").value+" available in "+el("truckLocation").value+" on "+date+". "+(el("preferred").value?"Preferred destination: "+el("preferred").value+". ":"")+"Nothing was posted.";

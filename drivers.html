@@ -36,9 +36,23 @@
   <div class="container">
     <div class="row align-items-center g-3">
       <div class="col-lg"><h1 class="display-6 fw-bold mb-1">Driver Network</h1><p class="hero-lead mb-0">Find freight that fits your truck.</p></div>
-      <div class="col-lg-auto d-flex flex-wrap gap-2">
-        <a href="index.html#login" class="btn btn-outline-light">Member login</a>
-        <a href="register.html" class="btn btn-t1 fw-semibold">Create account</a>
+      <div class="col-lg-auto">
+        <div id="demoMember" class="dropdown text-lg-end">
+          <button type="button" class="btn btn-outline-light dropdown-toggle fw-semibold" data-bs-toggle="dropdown" aria-expanded="false">Hi, Frank!</button>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><button class="dropdown-item" type="button" data-profile="My Account">My Account</button></li>
+            <li><button class="dropdown-item" type="button" data-profile="My Truck Profile">My Truck Profile</button></li>
+            <li><button class="dropdown-item" type="button" data-profile="My Loads">My Loads</button></li>
+            <li><button class="dropdown-item" type="button" data-profile="Preferences">Preferences</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item" type="button" id="demoSignOut">Sign Out</button></li>
+          </ul>
+          <div class="small hero-lead mt-1">Demo member</div>
+        </div>
+        <div id="demoGuest" class="d-none">
+          <div class="d-flex flex-wrap gap-2"><a href="index.html#login" class="btn btn-outline-light">Member login</a><a href="register.html" class="btn btn-t1 fw-semibold">Create account</a></div>
+          <button type="button" class="btn btn-sm btn-link text-white px-0 mt-1" id="demoSignIn">Preview as Frank</button>
+        </div>
       </div>
     </div>
   </div>
@@ -93,6 +107,7 @@
 </div>
 </main>
 <footer class="container py-3"><div class="d-flex justify-content-between flex-wrap gap-2 align-items-center"><small class="text-secondary">© 2027 Terminal 1 Logistics · Development preview</small><a href="index.html#chat" class="btn btn-t1 rounded-pill px-4 fw-semibold">Live Chat</a></div></footer>
-<div class="modal fade" id="loadModal" tabindex="-1" aria-labelledby="loadTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="loadTitle">Load details</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div id="loadDetails"></div><p class="small text-secondary mt-3">Example posting only. This is not a real load, and the listed distance and amount are illustrative.</p><div class="alert alert-info d-none mb-0" id="inquiryStatus" role="status">Demo inquiry prepared. No broker has been contacted.</div></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button class="btn btn-t1 fw-semibold" id="askAboutLoad">Ask about this load</button></div></div></div></div>
+<div class="modal fade" id="loadModal" tabindex="-1" aria-labelledby="loadTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="loadTitle">Load details</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div id="loadDetails"></div><p class="small text-secondary mt-3">Example posting only. This is not a real load, and the listed distance and amount are illustrative.</p><div class="alert alert-info d-none mb-0" id="inquiryStatus" role="status"></div></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button><div class="d-flex gap-2 ms-auto"><button type="button" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2" id="callAboutLoad" title="Call about this load" aria-label="Call about this load"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A20 20 0 0 1 3 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7l.5 3.1a2 2 0 0 1-.6 2.1l-1.3 1.3a16 16 0 0 0 4.2 4.2l1.3-1.3a2 2 0 0 1 2.1-.6l3.1.5a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></button><button type="button" class="btn btn-t1 d-inline-flex align-items-center gap-2 fw-semibold" id="messageAboutLoad" title="Message about this load" aria-label="Message about this load"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.6 8.6 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 4 11.5a8.6 8.6 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.6 8.6 0 0 1 8 8v.5z"/></svg><span>Message</span></button></div></div></div></div></div>
+<div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="profileTitle">My Account</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p id="profileCopy" class="mb-0"></p><p class="small text-secondary mt-3 mb-0">Demo member only. No real account data or authentication is connected.</p></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script src="JS/drivers.js"></script></body></html>
