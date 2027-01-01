@@ -19,30 +19,42 @@ const decimal=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFracti
 const number=n=>n.toLocaleString("en-US");
 const geo=TerminalRouteSearch;
 const emptyCriteria=()=>({mode:"standard",origin:null,destination:null,pickupRadius:100,deliveryRadius:100,equipment:"",loadType:""});
-let searchCriteria=emptyCriteria(), visibleResults=new Map(), selectedLoad=null, previousType=null;
-const mode=()=>el("routePartials").checked?"partial":el("routeFreight").checked?"route":"standard";
+let searchCriteria=emptyCriteria(), regularCriteria=null, visibleResults=new Map(), selectedLoad=null;
 const num=id=>Number(el(id).value);
 function point(id){const input=el(id);if(!input.value.trim()||!input.dataset.locationId)return null;const p=[Number(input.dataset.latitude),Number(input.dataset.longitude)];return geo.valid(p)?p:null;}
-function syncMode(){
-  const m=mode(),active=m!=="standard",partial=m==="partial";
-  el("routeOptions").classList.toggle("d-none",!active);el("capacityOptions").classList.toggle("d-none",!partial);
-  for(const id of ["corridorRadius","maxAddedMiles"])el(id).disabled=!active;
-  for(const id of ["availableLength","availableWeight"])el(id).disabled=!partial;
-  el("origin").required=active;el("destination").required=active;
-  el("pickupRadiusLabel").textContent=active?"Origin endpoint radius (mi)":"Pickup radius (mi)";
-  el("deliveryRadiusLabel").textContent=active?"Destination endpoint radius (mi)":"Delivery radius (mi)";
-  const type=el("loadType");
-  if(partial){if(previousType===null)previousType=type.value;type.value="Partial";type.disabled=true;}
-  else{if(previousType!==null){type.value=previousType;previousType=null;}type.disabled=false;}
-}
-for(const [id,other] of [["routeFreight","routePartials"],["routePartials","routeFreight"]])el(id).addEventListener("change",()=>{if(el(id).checked)el(other).checked=false;syncMode();});
-function message(msg){const box=el("searchError");box.className=msg?"col-12 text-danger small":"col-12 d-none";box.textContent=msg;}
+function message(msg,id="searchError"){const box=el(id);box.className=msg?"col-12 text-danger small":"col-12 d-none";box.textContent=msg;}
 function criteria(){
-  const m=mode(),a=point("origin"),b=point("destination");
+  const a=point("origin"),b=point("destination"),radius=num("radius");
   if((el("origin").value.trim()&&!a)||(el("destination").value.trim()&&!b))throw Error("Choose a valid city and state from each location list.");
-  if(m!=="standard"&&(!a||!b||geo.miles(a,b)<0.001))throw Error("Select two distinct locations for the route.");
-  return {mode:m,origin:a,destination:b,pickupRadius:num("pickupRadius"),deliveryRadius:num("deliveryRadius"),equipment:el("equipment").value,loadType:m==="partial"?"Partial":el("loadType").value,corridorRadius:num("corridorRadius"),maxAddedMiles:num("maxAddedMiles"),availableLength:num("availableLength"),availableWeight:num("availableWeight")};
+  return {...emptyCriteria(),origin:a,destination:b,pickupRadius:radius,deliveryRadius:radius,equipment:el("equipment").value,originLabel:el("origin").value.trim(),destinationLabel:el("destination").value.trim()};
 }
+function showRoutePanel(show){
+  el("routePanel").classList.toggle("d-none",!show);
+  el("openRoute").setAttribute("aria-expanded",String(show));
+}
+function syncPartial(){
+  const partial=el("routePartials").checked;
+  el("capacityOptions").classList.toggle("d-none",!partial);
+  for(const id of ["availableLength","availableWeight"])el(id).disabled=!partial;
+}
+function resetRoute(){
+  el("routeForm").reset();syncPartial();el("advancedRoute").open=false;showRoutePanel(false);message("","routeError");el("backToStandard").classList.add("d-none");
+}
+function activateRoute(c){
+  const valid=!!(c.origin&&c.destination&&geo.miles(c.origin,c.destination)>=0.001);
+  resetRoute();el("routeActions").classList.toggle("d-none",!valid);
+  if(valid){el("routeSummary").textContent=c.originLabel+" → "+c.destinationLabel;el("pickupRadius").value=c.pickupRadius;el("deliveryRadius").value=c.deliveryRadius;}
+}
+el("openRoute").addEventListener("click",()=>{if(regularCriteria)showRoutePanel(el("openRoute").getAttribute("aria-expanded")!=="true");});
+el("routePartials").addEventListener("change",syncPartial);
+for(const id of ["pickupRadius","deliveryRadius","corridorRadius"])el(id).addEventListener("invalid",()=>{el("advancedRoute").open=true;});
+el("routeForm").addEventListener("submit",e=>{
+  e.preventDefault();if(!regularCriteria||!regularCriteria.origin||!regularCriteria.destination)return;
+  const partial=el("routePartials").checked;
+  searchCriteria={...regularCriteria,mode:partial?"partial":"route",loadType:partial?"Partial":"",pickupRadius:num("pickupRadius"),deliveryRadius:num("deliveryRadius"),corridorRadius:num("corridorRadius"),maxAddedMiles:num("maxAddedMiles"),availableLength:num("availableLength"),availableWeight:num("availableWeight")};
+  message("","routeError");el("backToStandard").classList.remove("d-none");renderLoads();
+});
+el("backToStandard").addEventListener("click",()=>{if(!regularCriteria)return;searchCriteria={...regularCriteria};el("backToStandard").classList.add("d-none");showRoutePanel(false);el("sort").value="default";renderLoads();});
 function resultFor(l,c){
   if((c.equipment&&l.equipment!==c.equipment)||(c.loadType&&l.type!==c.loadType))return null;
   const p=demoCoords[l.origin],d=demoCoords[l.destination];
@@ -72,8 +84,8 @@ function renderLoads(){
   el("resultCount").textContent=results.length+" sample load"+(results.length===1?"":"s")+" found"+(searchCriteria.mode!=="standard"?" · air-mile screening":"");
   el("loadResults").innerHTML=results.length?results.map(({load:l,route:r})=>`<article class="card shadow-sm border-0"><div class="card-body"><div class="row g-2 align-items-center"><div class="col-sm"><div class="d-flex align-items-center gap-2 flex-wrap mb-1"><span class="badge text-bg-light border">${l.type}</span><span class="small text-secondary">${l.equipment} · ${number(l.miles)} mi</span></div><h3 class="h6 fw-bold text-t1 mb-1">${l.origin} <span aria-hidden="true">→</span> ${l.destination}</h3><p class="small text-secondary mb-0">${l.commodity} · ${number(l.weight)} lb${l.type==="Partial"?" · "+l.deckFeet+" ft":""}</p>${r?`<p class="small text-secondary mb-0 mt-1">Est. out-of-route: ${extraMiles(r.addedMiles)}${extraRate(l,r)!==null?" · $"+decimal(extraRate(l,r))+"/mi":""}</p>`:""}</div><div class="col-sm-auto d-flex d-sm-block align-items-center justify-content-between gap-2 text-sm-end"><div class="h5 mb-sm-2 mb-0 fw-bold">${currency(l.rate)}</div><button class="btn btn-sm btn-outline-secondary" data-load="${l.id}">View load</button></div></div></div></article>`).join(""):'<div class="card border-0 shadow-sm"><div class="card-body py-4 text-center"><p class="mb-2">No sample loads match your search.</p><button id="resetFilters" class="btn btn-outline-secondary btn-sm">Clear filters</button></div></div>';
 }
-el("searchForm").addEventListener("submit",e=>{e.preventDefault();try{searchCriteria=criteria();message("");renderLoads();}catch(err){message(err.message);}});
-el("searchForm").addEventListener("reset",()=>{previousType=null;queueMicrotask(()=>{syncMode();message("");searchCriteria=emptyCriteria();el("sort").value="default";renderLoads();});});
+el("searchForm").addEventListener("submit",e=>{e.preventDefault();try{regularCriteria=criteria();searchCriteria={...regularCriteria};message("");el("sort").value="default";el("searchResults").classList.remove("d-none");activateRoute(regularCriteria);renderLoads();}catch(err){message(err.message);}});
+el("searchForm").addEventListener("reset",()=>{queueMicrotask(()=>{message("");regularCriteria=null;searchCriteria=emptyCriteria();el("sort").value="default";resetRoute();el("routeActions").classList.add("d-none");el("searchResults").classList.add("d-none");el("loadResults").replaceChildren();el("resultCount").textContent="";visibleResults.clear();});});
 el("sort").addEventListener("change",renderLoads);
 el("loadResults").addEventListener("click",e=>{
   if(e.target.id==="resetFilters"){el("searchForm").reset();return;}
@@ -89,7 +101,6 @@ el("loadDetails").addEventListener("click",e=>{
   if(!e.target.closest("#calculateRoadMiles"))return;
   const status=el("roadMileageStatus");status.textContent="Road-mile calculation is not connected in this preview. Air-mile estimates are unchanged.";status.classList.remove("d-none");
 });
-syncMode();
 function previewContact(channel){
   if(!selectedLoad)return;
   el("inquiryStatus").textContent=channel+" preview for "+selectedLoad.id+" ("+selectedLoad.origin+" to "+selectedLoad.destination+"). "+(channel==="Call"?"No call was placed.":"No message was sent.")+" Production contact is not connected.";
@@ -107,4 +118,3 @@ el("availabilityForm").addEventListener("submit",e=>{e.preventDefault();
   el("availabilityStatus").textContent="Preview: "+el("truckEquipment").value+" available in "+el("truckLocation").value+" on "+date+". "+(el("preferred").value?"Preferred destination: "+el("preferred").value+". ":"")+"Nothing was posted.";
   el("availabilityStatus").classList.remove("d-none");
 });
-renderLoads();
