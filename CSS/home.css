@@ -1,0 +1,18 @@
+/* Bootstrap first; custom rules limited to brand identity and feature visuals. */
+:root{--t1-navy:#142a3c;--t1-gold:#f1b44a;--t1-pale:#d1dde5}
+.brand-mark{width:42px;height:42px;background:var(--t1-navy);color:#fff}
+.brand-name{color:var(--t1-navy);letter-spacing:.06em;font-size:1.05rem}
+.brand-name small{font-size:.7rem;letter-spacing:.13em;color:#536575}
+.navbar .nav-link{font-weight:600;color:var(--t1-navy)}
+.navbar .nav-link:hover,.navbar .nav-link:focus-visible{background:#f4f7f8;border-radius:.375rem}
+.hero{background:var(--t1-navy);color:#fff}
+.hero-heading{letter-spacing:-.045em}
+.hero-lead{color:var(--t1-pale)}
+.btn-t1{--bs-btn-color:var(--t1-navy);--bs-btn-bg:var(--t1-gold);--bs-btn-border-color:var(--t1-gold);--bs-btn-hover-color:var(--t1-navy);--bs-btn-hover-bg:#ffd07a;--bs-btn-hover-border-color:#ffd07a;--bs-btn-active-color:var(--t1-navy);--bs-btn-active-bg:#e8a630;--bs-btn-active-border-color:#e8a630;--bs-btn-focus-shadow-rgb:241,180,74}
+.text-t1{color:var(--t1-navy)}
+.featured-truck{background:#e2e9ed;padding:1rem}
+.feature-copy{background:#20384b;color:#fff;min-height:7.75rem}
+.feature-kicker{color:var(--t1-gold);letter-spacing:.08em}
+#featuredCarousel .carousel-control-prev,#featuredCarousel .carousel-control-next{height:72%;opacity:.9}
+#featuredCarousel .carousel-control-prev-icon,#featuredCarousel .carousel-control-next-icon{background-color:rgba(20,42,60,.76);border-radius:50%;background-size:60%;width:2.5rem;height:2.5rem}
+@media(max-width:575px){.hero-heading{font-size:2.65rem}.feature-copy{min-height:8.5rem}}

@@ -1,33 +1,131 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Terminal One freight matching and load optimization."><title>Terminal One | Freight that fits</title><link rel="stylesheet" href="CSS/styles.css"><style>
-/* Compact primary navigation with two-line labels and balanced spacing. */
-.header .primary-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px;line-height:1.2}
-.primary-nav>a,.more-nav summary{display:flex;align-items:center;justify-content:center;min-height:46px;padding:7px 11px;text-align:center;border-radius:6px}
-.primary-nav>a:hover,.more-nav summary:hover{background:var(--paper)}
-.more-nav{position:relative}.more-nav summary{cursor:pointer;list-style:none;gap:5px}.more-nav summary::-webkit-details-marker{display:none}
-.more-nav summary:focus-visible{outline:3px solid #d58a15;outline-offset:4px}
-.more-menu{position:absolute;top:100%;right:0;min-width:178px;padding:6px;background:white;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px #142a3c25;z-index:10}
-.more-menu a{display:block;padding:9px 12px;border-radius:4px;text-align:left}.more-menu a:hover{background:var(--paper)}
-.planned-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}.planned-links article{border:1px solid var(--line);border-radius:8px;padding:20px}.planned-links h3{margin-bottom:8px}.planned-links p{color:var(--muted);margin:0}
-@media(max-width:760px){.header .primary-nav{width:100%;gap:3px}.primary-nav>a,.more-nav summary{padding:7px 8px}.more-menu{right:auto;left:0}}
-@media(max-width:380px){.more-nav:last-child .more-menu{left:auto;right:0}}
-</style></head>
-<body><header class="header"><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">T1</span><span class="brand-copy">TERMINAL ONE<small>Authorized Bridgeway Agent</small></span></a><nav class="primary-nav" aria-label="Main navigation"><a href="#carriers">Driver<br>Network</a><a href="#shippers">Direct<br>Shippers</a><a href="#brokers">For<br>Brokers</a><a href="#dispatch">Dispatch<br>Services</a><details class="more-nav"><summary>More <span aria-hidden="true">▾</span></summary><div class="more-menu"><a href="#tools">Freight Tools</a><a href="#load-board">Load Board</a><a href="#contact">Contact</a><a href="#preview">Member login</a><a href="register.html">Create account</a></div></details></nav></div></header><aside class="agency-preview">Development preview only — proposed agency branding; Bridgeway authorization has not been confirmed.</aside>
-<main><section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">FREIGHT MATCHING &amp; LOAD OPTIMIZATION</p><h1>Make every mile count.</h1><p class="lead">Find freight that fits your equipment, your route and your business. Put unused trailer space to work and make your next trip more profitable.</p><div class="actions"><a class="button primary" href="#carriers">Find freight <span aria-hidden="true">→</span></a><a class="button secondary" href="#brokers">Post freight</a></div><p class="note">Independent carriers • Owner-operators • Freight brokers</p></div><div class="truck-panel"><img src="images/Truck2.png" alt="Truck from the original Terminal One website"><div class="truck-caption">Built around the way you run your truck.</div></div></div></section>
-<section class="principles"><div class="wrap strip"><span>Visible offered rates</span><span>Clear load classifications</span><span>Route-based freight search</span></div></section>
-<section class="wrap section" id="features"><p class="eyebrow">THE TERMINAL ONE APPROACH</p><h2>More than a list of loads.</h2><div class="cards"><article><span class="number">01</span><h3>Find freight along your route</h3><p>Look beyond your current location to identify opportunities along your intended trip.</p></article><article><span class="number">02</span><h3>Combine compatible partials</h3><p>Find shipments that fit your available space, weight capacity and delivery commitments.</p></article><article><span class="number">03</span><h3>Improve an existing load</h3><p>Explore additional freight to increase the revenue of a trip you already have planned.</p></article></div></section>
-<section class="audience"><div class="wrap two"><article id="carriers"><p class="eyebrow">DRIVER NETWORK</p><h2>Find your next opportunity.</h2><p>Planned freight matching for drivers within our future affiliated carrier network.</p><a class="button primary" href="#preview">Carrier access</a></article><article id="brokers"><p class="eyebrow">FOR BROKERS</p><h2>Get your freight seen.</h2><p>Free freight posting is part of our planned membership model. Manage your own listings and reach carriers looking for compatible freight.</p><a class="button secondary" href="#preview">Broker access</a></article></div></section>
-<section class="wrap section" aria-label="Planned services"><div class="planned-links"><article id="shippers"><h3>Direct Shippers</h3><p>Freight quote requests and shipment coordination are planned.</p></article><article id="dispatch"><h3>Dispatch Services</h3><p>Planned dispatch support for independent motor carriers outside the affiliated network.</p></article><article id="tools"><h3>Freight Tools</h3><p>Permit, escort and specialized freight cost estimators are in development.</p></article><article id="load-board"><h3>Load Board</h3><p>Live freight listings and truck availability are not yet connected.</p></article><article id="contact"><h3>Contact</h3><p>Contact information will be added when the service launches.</p></article></div></section>
-<section class="wrap section preview" id="preview"><h2>Development preview</h2><p>This is a proposed homepage. Accounts, freight posting and live search are not yet available. No freight transactions or personal information are collected here.</p></section></main>
-<footer><div class="wrap footer"><strong>TERMINAL ONE</strong><span>Freight matching &amp; optimization · Development preview</span></div></footer><script>
-const moreNav = document.querySelector('.more-nav');
-document.addEventListener('click', (event) => {
-  if (moreNav.open && !event.target.closest('.more-nav summary')) moreNav.open = false;
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && moreNav.open) {
-    moreNav.open = false;
-    moreNav.querySelector('summary').focus();
-  }
-});
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Terminal 1 Logistics — connecting available trucks with available freight.">
+<title>Terminal 1 Logistics | Your first stop for freight</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="CSS/home.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<header class="border-bottom bg-white">
+<nav class="navbar navbar-expand-lg py-2" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="Terminal 1 Logistics home">
+      <span class="brand-mark rounded d-inline-flex align-items-center justify-content-center fw-bold">T1</span>
+      <span class="brand-name fw-bold lh-sm">TERMINAL 1<small class="d-block fw-normal">LOGISTICS</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><button type="button" class="nav-link text-center px-3 py-2 lh-sm" data-bs-toggle="modal" data-bs-target="#carriers">Driver<br>Network</button></li>
+        <li class="nav-item"><button type="button" class="nav-link text-center px-3 py-2 lh-sm" data-bs-toggle="modal" data-bs-target="#shippers">Direct<br>Shippers</button></li>
+        <li class="nav-item"><button type="button" class="nav-link text-center px-3 py-2 lh-sm" data-bs-toggle="modal" data-bs-target="#brokers">For<br>Brokers</button></li>
+        <li class="nav-item"><button type="button" class="nav-link text-center px-3 py-2 lh-sm" data-bs-toggle="modal" data-bs-target="#dispatch">Dispatch<br>Services</button></li>
+        <li class="nav-item dropdown"><button class="nav-link dropdown-toggle px-3 py-2" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false">More</button>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#tools">Freight Tools</button></li>
+            <li><button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#load-board">Load Board</button></li>
+            <li><button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#contact">Contact Us</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#login">Member login</button></li>
+            <li><a class="dropdown-item" href="register.html">Create account</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+<main class="flex-grow-1 d-flex flex-column">
+<section class="hero flex-grow-1 d-flex align-items-center py-4 py-lg-5">
+<div class="container py-3 py-lg-4">
+  <div class="row align-items-center g-4 g-lg-5">
+    <div class="col-lg-6">
+      <h1 class="hero-heading display-3 fw-bold mb-3">Your first stop<br class="d-none d-lg-inline"> for freight.</h1>
+      <p class="hero-lead lead mb-4">Connecting available trucks with available freight.</p>
+      <div class="row g-2 g-sm-3">
+        <div class="col-6"><button type="button" class="btn btn-t1 w-100 h-100 py-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#carriers"><span class="d-block fs-5 mb-1" aria-hidden="true">🚚</span>Find Freight</button></div>
+        <div class="col-6"><button type="button" class="btn btn-outline-light w-100 h-100 py-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#brokers"><span class="d-block fs-5 mb-1" aria-hidden="true">📦</span>Find a Truck</button></div>
+        <div class="col-6"><button type="button" class="btn btn-outline-light w-100 h-100 py-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#shippers"><span class="d-block fs-5 mb-1" aria-hidden="true">▤</span>Get a Quote</button></div>
+        <div class="col-6"><button type="button" class="btn btn-outline-light w-100 h-100 py-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#dispatch"><span class="d-block fs-5 mb-1" aria-hidden="true">☎</span>Dispatch Services</button></div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div id="featuredCarousel" class="carousel slide carousel-fade rounded-3 overflow-hidden" data-bs-interval="9000" data-bs-pause="hover" aria-label="Featured driver and broker examples">
+        <div class="carousel-inner">
+          <article class="carousel-item active">
+            <div class="position-relative ratio ratio-4x3">
+              <img src="images/Truck2.png" class="w-100 h-100 object-fit-contain featured-truck" alt="Truck from the original Terminal One website">
+            </div>
+            <div class="feature-copy p-3 p-sm-4">
+              <div class="feature-kicker small fw-semibold">FEATURED DRIVER · PREVIEW</div>
+              <h2 class="h5 mt-2 mb-1">Driver spotlight</h2>
+              <p class="mb-0">Celebrating the experience of the people who keep freight moving.</p>
+            </div>
+          </article>
+          <article class="carousel-item">
+            <div class="position-relative ratio ratio-4x3">
+              <img src="images/featured-broker-example.png" class="w-100 h-100 object-fit-cover" alt="Illustrative AI-generated photograph of a freight broker in an office">
+            </div>
+            <div class="feature-copy p-3 p-sm-4">
+              <div class="feature-kicker small fw-semibold">FEATURED BROKER · PREVIEW</div>
+              <h2 class="h5 mt-2 mb-1">Broker spotlight</h2>
+              <p class="mb-0">Recognizing the people who connect freight with capacity.</p>
+            </div>
+          </article>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous feature</span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next feature</span></button>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <span class="small hero-lead">Illustrative feature profiles</span>
+        <button class="btn btn-sm btn-outline-light" id="carouselToggle" type="button" aria-pressed="false">Pause slideshow</button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<section class="bg-light border-bottom py-3" aria-label="Additional services">
+<div class="container">
+  <div class="row text-center g-2">
+    <div class="col-4"><button class="btn btn-link text-decoration-none fw-semibold text-t1" data-bs-toggle="modal" data-bs-target="#tools">Freight Tools</button></div>
+    <div class="col-4"><button class="btn btn-link text-decoration-none fw-semibold text-t1" data-bs-toggle="modal" data-bs-target="#load-board">Load Board</button></div>
+    <div class="col-4"><button class="btn btn-link text-decoration-none fw-semibold text-t1" data-bs-toggle="modal" data-bs-target="#contact">Contact Us</button></div>
+  </div>
+</div>
+</section>
+</main>
+<footer class="container py-3" id="preview">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="small text-secondary">© 2027 Terminal 1 Logistics · Development preview<br>Services not live; carrier affiliation not yet confirmed.</div>
+    <button class="btn btn-t1 rounded-pill px-4 py-2 fw-semibold" data-bs-toggle="modal" data-bs-target="#chat"><span aria-hidden="true">💬</span> Live Chat</button>
+  </div>
+</footer>
+<div class="modal fade" id="carriers" tabindex="-1" aria-labelledby="carriers-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="carriers-title">Driver Network</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p>Find freight and share truck availability within our future affiliated carrier network.</p><a class="btn btn-t1 mb-3" href="register.html">Preview account registration</a><p class="text-secondary small mb-0">Development preview — this service is not operational yet.</p></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+<div class="modal fade" id="shippers" tabindex="-1" aria-labelledby="shippers-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="shippers-title">Direct Shippers</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p>Request transportation quotes for legal and specialized freight.</p><p class="text-secondary small mb-0">Development preview — this service is not operational yet.</p></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+<div class="modal fade" id="brokers" tabindex="-1" aria-labelledby="brokers-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="brokers-title">For Brokers</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p>Find a truck or submit a load to our future freight network.</p><a class="btn btn-t1 mb-3" href="register.html">Preview account registration</a><p class="text-secondary small mb-0">Development preview — this service is not operational yet.</p></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+<div class="modal fade" id="dispatch" tabindex="-1" aria-labelledby="dispatch-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="dispatch-title">Dispatch Services</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p>Dispatch assistance for independent owner-operators and fleets operating under authorities outside our future affiliated carrier group.</p><a class="btn btn-t1 mb-3" href="register.html">Preview account registration</a><p class="text-secondary small mb-0">Development preview — this service is not operational yet.</p></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+<div class="modal fade" id="tools" tabindex="-1" aria-labelledby="tools-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="tools-title">Freight Tools</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p>Permit, escort and specialized freight cost estimators are in development.</p><p class="text-secondary small mb-0">Development preview — this service is not operational yet.</p></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+<div class="modal fade" id="load-board" tabindex="-1" aria-labelledby="load-board-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="load-board-title">Load Board</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p>Live freight listings and truck availability are not connected yet.</p><p class="text-secondary small mb-0">Development preview — this service is not operational yet.</p></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+<div class="modal fade" id="contact" tabindex="-1" aria-labelledby="contact-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="contact-title">Contact Terminal 1</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div class="row g-3"><div class="col-6"><div class="border rounded p-3 text-center h-100"><div class="fs-3" aria-hidden="true">☎</div><strong>Call Us</strong><p class="small text-secondary mb-0">Number pending</p></div></div><div class="col-6"><button class="btn btn-outline-secondary w-100 h-100 py-3" data-bs-target="#chat" data-bs-toggle="modal"><span class="d-block fs-3" aria-hidden="true">💬</span><strong>Live Chat</strong></button></div></div><p class="small text-secondary mt-3 mb-0">Phone and chat will be available after launch.</p></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+<div class="modal fade" id="chat" tabindex="-1" aria-labelledby="chat-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="chat-title">Live Chat</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p>Our freight assistant is not connected to the preview yet.</p><p class="small text-secondary mb-0">No messages or personal information are collected.</p></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+<div class="modal fade" id="login" tabindex="-1" aria-labelledby="login-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="login-title">Member login</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p>Member authentication has not been connected.</p><a class="btn btn-t1 mb-3" href="register.html">Preview account registration</a><p class="text-secondary small mb-0">Development preview — this service is not operational yet.</p></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script>
+const carouselEl=document.getElementById('featuredCarousel');
+const carouselToggle=document.getElementById('carouselToggle');
+const carousel=bootstrap.Carousel.getOrCreateInstance(carouselEl);
+let paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function syncCarousel(){if(paused)carousel.pause();else carousel.cycle();carouselToggle.textContent=paused?'Play slideshow':'Pause slideshow';carouselToggle.setAttribute('aria-pressed',String(paused));}
+carouselToggle.addEventListener('click',()=>{paused=!paused;syncCarousel();});
+carouselEl.addEventListener('slid.bs.carousel',()=>{if(paused)carousel.pause();});
+carouselEl.addEventListener('mouseleave',()=>{if(paused)carousel.pause();});
+carouselEl.addEventListener('focusin',()=>carousel.pause());
+carouselEl.addEventListener('focusout',e=>{if(!paused&&!carouselEl.contains(e.relatedTarget))carousel.cycle();});
+syncCarousel();
+if(location.hash==="#preview")bootstrap.Modal.getOrCreateInstance(document.getElementById("login")).show();
+</script>
+</body>
+</html>
